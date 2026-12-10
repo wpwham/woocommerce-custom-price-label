@@ -86,7 +86,7 @@ class WC_Custom_Price_Label_Bulk_Editor {
 
 		// Action
 		if ( isset( $_POST['alg_custom_price_label_bulk_editor_submit'] ) ) {
-			check_admin_referer( 'wpwham_custom_price_label_bulk_editor' );
+			check_admin_referer( 'wpwham_custom_price_label_bulk_editor', '_wpnonce' );
 			if ( current_user_can( 'manage_options' ) ) {
 				foreach ( $products as $product_id => $product_title ) {
 					foreach ( alg_get_options_sections() as $options_section => $options_section_title ) {
@@ -95,7 +95,7 @@ class WC_Custom_Price_Label_Bulk_Editor {
 							$field_name  = $option_name . '_' . $product_id;
 							if ( '_text' === $options_section_variation ) {
 								if ( isset( $_POST[ $field_name ] ) ) {
-									update_post_meta( $product_id, '_' . $option_name, wp_kses_post( wp_unslash( $_POST[ $field_name ] ) ) );
+									update_post_meta( $product_id, '_' . $option_name, $_POST[ $field_name ] );
 								}
 							} else {
 								$text_field_name = alg_get_options_group_name() . $options_section . '_text_' . $product_id;

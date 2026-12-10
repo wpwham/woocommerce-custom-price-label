@@ -34,6 +34,10 @@ class WC_Custom_Price_Label_Settings_Per_Product {
 		if ( ! isset( $_POST['woocommerce_price_labels_save_post'] ) ) {
 			return;
 		}
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+		check_admin_referer( 'wpwham_custom_price_label_per_product', 'wpwham_custom_price_label_product_nonce' );
 		$disabled_options = get_option( 'woocommerce_custom_price_labels_disabled_options', '' );
 		foreach ( alg_get_options_sections() as $options_section => $options_section_title ) {
 			foreach ( alg_get_options_section_variations() as $options_section_variation => $options_section_variation_title ) {
@@ -184,6 +188,7 @@ class WC_Custom_Price_Label_Settings_Per_Product {
 		}
 
 		$html .= '</table>';
+		$html .= wp_nonce_field( 'wpwham_custom_price_label_per_product', 'wpwham_custom_price_label_product_nonce', true, false );
 		$html .= '<input type="hidden" name="woocommerce_price_labels_save_post" value="woocommerce_price_labels_save_post">';
 		if ( isset( $_GET['alg_debug'] ) && '' != $version ) {
 			$html .= '<p style="font-size:x-small;font-style:italic;color:gray;">v.' . $version . '</p>';
