@@ -280,7 +280,6 @@ class WC_Custom_Price_Label {
 	 * customize_price - per product.
 	 *
 	 * @version 2.4.0
-	 * @todo    remove `str_replace( 'From: ', '', $price );`
 	 */
 	function customize_price( $price, $options_section, $custom_label ) {
 		switch ( $options_section ) {
@@ -299,7 +298,7 @@ class WC_Custom_Price_Label {
 				$price = apply_filters( 'alg_wc_custom_price_labels', $price, 'per_product_after', array( 'custom_label' => $custom_label ) );
 				break;
 		}
-		return str_replace( 'From: ', '', $price );
+		return $price;
 	}
 }
 
