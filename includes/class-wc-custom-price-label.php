@@ -2,9 +2,10 @@
 /**
  * WooCommerce Custom Price Label
  *
- * @version 2.4.0
+ * @version 2.5.16
  * @since   2.0.0
  * @author  Algoritmika Ltd.
+ * @author  WP Wham
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
@@ -279,7 +280,8 @@ class WC_Custom_Price_Label {
 	/*
 	 * customize_price - per product.
 	 *
-	 * @version 2.4.0
+	 * @version 2.5.16
+	 * @since   2.0.0
 	 */
 	function customize_price( $price, $options_section, $custom_label ) {
 		switch ( $options_section ) {

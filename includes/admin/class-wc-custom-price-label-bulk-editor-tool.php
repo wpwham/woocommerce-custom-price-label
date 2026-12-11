@@ -4,9 +4,10 @@
  *
  * The WooCommerce Custom Price Label Bulk Editor Tool class.
  *
- * @version 2.4.0
+ * @version 2.5.16
  * @since   2.1.0
  * @author  Algoritmika Ltd.
+ * @author  WP Wham
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
@@ -78,7 +79,7 @@ class WC_Custom_Price_Label_Bulk_Editor {
 	/**
 	 * create_tool.
 	 *
-	 * @version 2.4.0
+	 * @version 2.5.16
 	 * @since   2.1.0
 	 */
 	function create_tool() {

@@ -2,9 +2,10 @@
 /**
  * WooCommerce Custom Price Label - Per Product Settings
  *
- * @version 2.4.3
+ * @version 2.5.16
  * @since   2.0.0
  * @author  Algoritmika Ltd.
+ * @author  WP Wham
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
@@ -28,7 +29,8 @@ class WC_Custom_Price_Label_Settings_Per_Product {
 	/**
 	 * save_custom_price_labels.
 	 *
-	 * @version 2.3.0
+	 * @version 2.5.16
+	 * @since   2.0.0
 	 */
 	function save_custom_price_labels( $post_id, $post ) {
 		if ( ! isset( $_POST['woocommerce_price_labels_save_post'] ) ) {
@@ -74,7 +76,8 @@ class WC_Custom_Price_Label_Settings_Per_Product {
 	/*
 	 * price_label_meta_box.
 	 *
-	 * @version 2.4.3
+	 * @version 2.5.16
+	 * @since   2.0.0
 	 * @todo    restyle output
 	 */
 	function price_label_meta_box() {
